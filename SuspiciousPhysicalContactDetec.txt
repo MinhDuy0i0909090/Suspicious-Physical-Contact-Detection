@@ -1,0 +1,176 @@
+# Suspicious Physical Contact Detection (Student Project)
+
+## 1. Project Overview
+This project proposes a simple AI pipeline for detecting suspicious physical contact in surveillance videos.
+
+The goal is not to directly detect sexual harassment, but to detect **hand contact near the upper body of another person**.
+
+This simplified approach is suitable for student-level projects because:
+
+- No need to train complex AI models
+- Uses pretrained models
+- Can run in real time with a webcam
+- Easy to implement
+
+---
+
+# 2. System Pipeline
+
+Camera / Video  
+↓  
+Person Detection (YOLOv8)  
+↓  
+Pose Estimation (MediaPipe Pose)  
+↓  
+Rule-based Detection (Hand ↔ Chest Distance)
+
+---
+
+# 3. Technologies Used
+
+## Person Detection
+
+Model: YOLOv8
+
+Install:
+
+```bash
+pip install ultralytics
+
+Purpose:
+
+detect people in the frame
+
+generate bounding boxes
+
+Pose Estimation
+
+Model: MediaPipe Pose
+
+Install:
+
+pip install mediapipe
+
+Extract body keypoints:
+
+left_shoulder
+
+right_shoulder
+
+left_elbow
+
+right_elbow
+
+left_wrist
+
+right_wrist
+
+4. Chest Area Estimation
+
+Chest location is estimated from shoulder midpoint.
+
+Formula:
+
+chest_x = (left_shoulder_x + right_shoulder_x) / 2
+chest_y = (left_shoulder_y + right_shoulder_y) / 2
+5. Suspicious Touch Detection Logic
+
+Check distance between:
+
+Hand of Person A ↔ Chest of Person B
+
+If:
+
+distance < threshold
+
+Example:
+
+threshold = 40 pixels
+
+Then the system flags a touch event.
+
+6. Example Python Logic
+import math
+
+def distance(p1, p2):
+    return math.sqrt((p1[0]-p2[0])**2 + (p1[1]-p2[1])**2)
+
+chest = midpoint(left_shoulder, right_shoulder)
+
+dist = distance(hand_other_person, chest)
+
+if dist < 40:
+    print("Suspicious touch detected")
+7. Dataset Options
+Option 1 (Recommended)
+
+Record your own dataset:
+
+5 normal videos
+
+5 touching videos
+
+Option 2
+
+Use public action datasets:
+
+UCF101
+
+Kinetics-700
+
+8. Expected Output
+
+System output:
+
+detect people
+
+track body keypoints
+
+detect hand near chest area
+
+Example message:
+
+Suspicious Touch Detected
+9. Advantages
+
+simple implementation
+
+realtime detection
+
+no training required
+
+suitable for student AI projects
+
+10. Suggested Project Title
+
+Detecting Suspicious Physical Contact in Surveillance Videos Using Pose Estimation
+
+Alternative titles:
+
+Real-Time Detection of Suspicious Physical Interaction Using Computer Vision
+
+Human Interaction Monitoring Using Pose Estimation and Distance Analysis
+
+11. Future Improvements
+
+Possible improvements:
+
+add temporal analysis (LSTM / Transformer)
+
+train behavior classification model
+
+add multi-person tracking
+
+improve crowded scene detection
+
+
+---
+
+Nếu bạn muốn, mình cũng có thể **viết thêm phần này để báo cáo hoàn chỉnh hơn**:
+
+- **Architecture diagram**
+- **Pseudo code toàn hệ thống**
+- **Evaluation method**
+- **Demo script Python ~150 dòng**
+
+→ để **đủ chuẩn nộp đồ án AI**.
